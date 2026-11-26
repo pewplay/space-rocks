@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Space Rocks",
+  "description": "Pilot a drifting spaceship, blast asteroids into smaller pieces and dodge flying saucers wave after wave. Free space shooter in your browser.",
+  "about": "Space Rocks is a retro space shooter with a modern neon look. Your ship floats in the middle of an asteroid field with real momentum: thrust to move, turn to aim, and keep in mind that you keep drifting until you slow down. Shoot a big rock and it splits into two medium ones, which split again into small, fast fragments.\n\nClear every rock to start the next wave, with more and faster asteroids each time. From the second wave on, a flying saucer sometimes crosses the screen and fires at you, but it is worth 500 points if you take it down. Every 10,000 points you earn an extra ship.\n\nPlay with the keyboard, aim with the mouse, or use the on-screen joystick and fire button on a phone or tablet.",
+  "howToPlay": "Shoot the asteroids to break them apart: big rocks give 20 points, medium 50 and small 100. Clear the screen to start a new wave. Avoid touching rocks, saucers and their shots; you have three ships, and the screen edges wrap around.",
+  "controls": [
+    {
+      "input": "← → / A D",
+      "action": "Rotate the ship"
+    },
+    {
+      "input": "↑ / W",
+      "action": "Thrust"
+    },
+    {
+      "input": "Space / Hold mouse",
+      "action": "Fire (the ship aims at the mouse)"
+    },
+    {
+      "input": "Touch",
+      "action": "Joystick on the left, fire button on the right"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Do not break every big rock at once: too many small fragments are hard to dodge.",
+    "Use short bursts of thrust, since the ship keeps drifting after you let go.",
+    "When the saucer appears, keep moving so its aimed shots miss.",
+    "Shots and rocks wrap around the edges, so watch the opposite side of the screen too."
+  ],
+  "faq": [
+    {
+      "question": "Is Space Rocks free to play?",
+      "answer": "Yes. Space Rocks is free and runs in your browser, with no download or sign-up."
+    },
+    {
+      "question": "Can I play it on a phone or tablet?",
+      "answer": "Yes. Drag on the left half of the screen to steer and thrust, and hold the fire button on the right. Landscape gives you the most room."
+    },
+    {
+      "question": "How do I get extra ships?",
+      "answer": "You earn one extra ship every 10,000 points, up to six ships in reserve."
+    }
+  ],
+  "category": "Action",
+  "tags": [
+    "space",
+    "shooter",
+    "asteroid",
+    "retro",
+    "arcade"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.png",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "added": "2026-11-26",
+  "draft": false
+}
