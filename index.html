@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05060f">
+  <meta name="theme-color" content="#1b2340">
   <title>Space Rocks</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ui/pewplay-estetica.css">
 </head>
 <body>
-  <!-- Original PewPlay mark: the cyan ship firing at a cratered rock. -->
+  <!-- Original PewPlay mark: the cream-and-amber poster ship firing at a cratered rock. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-rocks" viewBox="0 0 100 100">
-        <rect width="100" height="100" rx="20" fill="#0a0c24"/>
+        <rect width="100" height="100" rx="20" fill="#232c52"/>
         <circle cx="14" cy="16" r="1.8" fill="#ffffff" opacity=".8"/>
         <circle cx="86" cy="12" r="1.5" fill="#ffffff" opacity=".7"/>
         <circle cx="70" cy="88" r="1.8" fill="#ffffff" opacity=".6"/>
         <circle cx="10" cy="72" r="1.4" fill="#ffffff" opacity=".7"/>
-        <path d="M62 18 L78 12 L90 24 L88 42 L74 50 L60 42 L56 28 Z" fill="#8a6a4a" stroke="#d9b98a" stroke-width="2.4" stroke-linejoin="round"/>
-        <circle cx="70" cy="28" r="5" fill="#5f4630"/>
-        <circle cx="80" cy="38" r="3.6" fill="#5f4630"/>
-        <circle cx="46" cy="52" r="2.6" fill="#dffaff"/>
-        <circle cx="54" cy="46" r="2.6" fill="#dffaff"/>
-        <path d="M38 52 L20 60 L24 70 L14 66 L18 78 L26 84 L34 72 Z" fill="rgba(87,224,255,.18)" stroke="#57e0ff" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M14 84 L8 92 L18 90 Z" fill="#ff8a3a"/>
+        <path d="M62 18 L78 12 L90 24 L88 42 L74 50 L60 42 L56 28 Z" fill="#c99a5b" stroke="#f3e9d2" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="70" cy="28" r="5" fill="#8a5a33"/>
+        <circle cx="80" cy="38" r="3.6" fill="#8a5a33"/>
+        <circle cx="46" cy="52" r="2.6" fill="#fff3d6"/>
+        <circle cx="54" cy="46" r="2.6" fill="#fff3d6"/>
+        <path d="M38 52 L20 60 L24 70 L14 66 L18 78 L26 84 L34 72 Z" fill="#f3e9d2" stroke="#e8a33d" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M14 84 L8 92 L18 90 Z" fill="#d95d39"/>
       </symbol>
     </defs>
   </svg>
@@ -36,15 +35,23 @@
     <p id="sr-status" class="sr-only" aria-live="polite"></p>
 
     <div id="hud" class="hidden" aria-hidden="true">
-      <span class="chip" id="chip-main">★ 0</span>
-      <span class="chip" id="chip-lives">▲▲▲</span>
-      <span class="chip" id="chip-wave">Wave 1</span>
-      <span class="chip" id="chip-mode">Classic</span>
+      <div id="hud-mode">
+        <div class="mode-name" id="hud-mode-name">Classic</div>
+        <div class="mode-sub" id="hud-mode-sub">Extra ship every 10,000</div>
+      </div>
+      <div id="scoreboard">
+        <div class="sb-label">Score</div>
+        <div class="sb-score" id="sb-score">0</div>
+        <div class="sb-sub"><span id="sb-wave">Wave 1</span><span class="sb-dot">·</span><span id="sb-ships">▲▲▲</span></div>
+      </div>
     </div>
     <p id="msg" class="hidden" aria-hidden="true"></p>
     <p id="keys-hint" class="hidden">← → turn · ↑ thrust · ↓ brake · Space fire · Esc pause</p>
 
-    <div id="corner" class="hidden">
+    <div id="corner">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
@@ -59,13 +66,13 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-rocks"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Space Rocks</h1>
-            <p class="pp-start-lead">Blast the asteroids before they smash your ship. You keep drifting — thrust in short bursts and brake with ↓.</p>
+            <p class="pp-start-lead">A vintage poster space patrol: blast the asteroids before they smash your cream-and-amber ship. You keep drifting — thrust in short bursts and brake with ↓. The red button top-right is fullscreen.</p>
           </div>
         </header>
         <button id="btn-continue" class="pp-btn primary hidden" type="button">Continue flight</button>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#0a0c24"/><circle cx="20" cy="14" r="1.6" fill="#fff" opacity=".8"/><circle cx="140" cy="10" r="1.4" fill="#fff" opacity=".7"/><circle cx="96" cy="78" r="1.5" fill="#fff" opacity=".6"/><path d="M108 14 L128 8 L144 22 L140 42 L120 48 L104 36 L102 22 Z" fill="#8a6a4a" stroke="#d9b98a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="120" cy="24" r="5" fill="#5f4630"/><circle cx="132" cy="34" r="3.4" fill="#5f4630"/><path d="M88 62 L104 50 L112 64 L96 72 Z" fill="#7a5c3e" stroke="#c9a878" stroke-width="2.2" stroke-linejoin="round"/><circle cx="80" cy="44" r="2.4" fill="#dffaff"/><circle cx="90" cy="38" r="2.4" fill="#dffaff"/><path d="M30 74 L52 46 L58 72 L44 64 Z" fill="rgba(87,224,255,.18)" stroke="#57e0ff" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 76 L24 86 L38 82 Z" fill="#ff8a3a"/></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#232c52"/><circle cx="20" cy="14" r="1.6" fill="#fff" opacity=".8"/><circle cx="140" cy="10" r="1.4" fill="#fff" opacity=".7"/><circle cx="96" cy="78" r="1.5" fill="#fff" opacity=".6"/><path d="M108 14 L128 8 L144 22 L140 42 L120 48 L104 36 L102 22 Z" fill="#c99a5b" stroke="#f3e9d2" stroke-width="2.4" stroke-linejoin="round"/><circle cx="120" cy="24" r="5" fill="#8a5a33"/><circle cx="132" cy="34" r="3.4" fill="#8a5a33"/><path d="M88 62 L104 50 L112 64 L96 72 Z" fill="#b98a52" stroke="#f3e9d2" stroke-width="2.2" stroke-linejoin="round"/><circle cx="80" cy="44" r="2.4" fill="#fff3d6"/><circle cx="90" cy="38" r="2.4" fill="#fff3d6"/><path d="M30 74 L52 46 L58 72 L44 64 Z" fill="#f3e9d2" stroke="#e8a33d" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 76 L24 86 L38 82 Z" fill="#d95d39"/></svg>
             <h2 class="pp-mode-title">Fly</h2>
             <p class="pp-mode-text">Gentle gives five ships and slower rocks, Classic is the original field, Turbo scores ×1.5 with faster rocks.</p>
             <div class="pp-seg" role="group" aria-label="Difficulty">
@@ -76,7 +83,7 @@
             <button id="btn-play" class="pp-btn primary" type="button">Launch — Classic</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#0a0c24"/><circle cx="16" cy="12" r="1.5" fill="#fff" opacity=".8"/><circle cx="146" cy="76" r="1.5" fill="#fff" opacity=".6"/><ellipse cx="112" cy="30" rx="30" ry="10" fill="#2a3a1a" stroke="#b6ff6b" stroke-width="2.4"/><path d="M96 26 a16 12 0 0 1 32 0 Z" fill="#2a3a1a" stroke="#b6ff6b" stroke-width="2.4"/><circle cx="98" cy="31" r="2.6" fill="#b6ff6b"/><circle cx="112" cy="33" r="2.6" fill="#b6ff6b"/><circle cx="126" cy="31" r="2.6" fill="#b6ff6b"/><path d="M22 62 L40 52 L52 64 L44 80 L26 80 L16 70 Z" fill="#8a6a4a" stroke="#d9b98a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="34" cy="66" r="4" fill="#5f4630"/><path d="M84 66 L98 58 L106 70 L94 78 L84 74 Z" fill="#7a5c3e" stroke="#c9a878" stroke-width="2.2" stroke-linejoin="round"/></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#232c52"/><circle cx="16" cy="12" r="1.5" fill="#fff" opacity=".8"/><circle cx="146" cy="76" r="1.5" fill="#fff" opacity=".6"/><ellipse cx="112" cy="30" rx="30" ry="10" fill="#5c6b4c" stroke="#e8c15a" stroke-width="2.4"/><path d="M96 26 a16 12 0 0 1 32 0 Z" fill="#5c6b4c" stroke="#e8c15a" stroke-width="2.4"/><circle cx="98" cy="31" r="2.6" fill="#e8c15a"/><circle cx="112" cy="33" r="2.6" fill="#e8c15a"/><circle cx="126" cy="31" r="2.6" fill="#e8c15a"/><path d="M22 62 L40 52 L52 64 L44 80 L26 80 L16 70 Z" fill="#c99a5b" stroke="#f3e9d2" stroke-width="2.2" stroke-linejoin="round"/><circle cx="34" cy="66" r="4" fill="#8a5a33"/><path d="M84 66 L98 58 L106 70 L94 78 L84 74 Z" fill="#b98a52" stroke="#f3e9d2" stroke-width="2.2" stroke-linejoin="round"/></svg>
             <h2 class="pp-mode-title">Field guide</h2>
             <ul class="guide">
               <li><b>Big rock</b> — 20 pts, splits in two.</li>
@@ -84,7 +91,7 @@
               <li><b>Saucer</b> — 500 pts, but it shoots back.</li>
               <li><b>Extra ship</b> — every 10,000 pts.</li>
             </ul>
-            <p class="pp-mode-text">Edges wrap: rocks, shots and you reappear on the opposite side. Mouse aims, touch steers left and fires right.</p>
+            <p class="pp-mode-text">Edges wrap: rocks, shots and you reappear on the opposite side. Mouse aims; on touch, drag anywhere on the left to steer and thrust, hold FIRE on the right, tap BRAKE to kill your drift.</p>
           </article>
         </div>
         <p id="record" class="pp-start-foot"></p>
@@ -109,6 +116,5 @@
   </main>
 
   <script src="game.js"></script>
-  <script src="ui/pewplay-estetica.js"></script>
 </body>
 </html>
